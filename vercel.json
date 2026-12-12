@@ -1,0 +1,15 @@
+﻿@"
+{
+  "version": 2,
+  "builds": [
+    { "src": "app/main.py", "use": "@vercel/python" },
+    { "src": "static/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/static/(.*)", "dest": "/static/$1" },
+    { "src": "/(.*)", "dest": "app/main.py" }
+  ]
+}
+"@ | Out-File -FilePath "vercel.json" -Encoding utf8 -Force
+
+Write-Host "✅ vercel.json corregido" -ForegroundColor Green

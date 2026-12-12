@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tres Cuervos Tattoo Studio | Cali, Colombia</title>
+<meta name="description" content="Estudio de tatuajes profesional en Cali, Colombia. Realismo, Blackwork, Neotradicional, Dark Art y más.">
+<meta property="og:title" content="Tres Cuervos Tattoo Studio">
+<meta property="og:description" content="Estudio de tatuajes profesional en Cali, Colombia">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trescuervos.co">
+<meta property="og:image" content="/static/images/logo/logoccuervos.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/static/images/logo/logoccuervos.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/static/images/hero/hero-poster.jpg" as="image">
+<link rel="preload" href="/static/images/logo/tres-cuervos.png" as="image">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TattooParlor","name":"Tres Cuervos Tattoo Studio","image":"/static/images/logo/logoccuervos.png","address":{"@type":"PostalAddress","streetAddress":"Cl. 17 Nte. #9n-53","addressLocality":"Cali","addressRegion":"Valle del Cauca","addressCountry":"CO"},"telephone":"+573164867347","openingHours":"Mo-Sa 10:30-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"35"}}
+</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#f5f5f0;overflow-x:hidden;cursor:auto;-webkit-font-smoothing:antialiased}
+a,button{cursor:auto}
+
+/* PRELOADER */
+.preloader{position:fixed;inset:0;background:#f5f5f0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.preloader-logo{width:clamp(120px,35vw,240px);height:auto;opacity:0;transform:scale(0.8)}
+.preloader-line{width:0;height:1px;background:#c9a961;margin-top:2rem}
+.preloader-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,6vw,2.8rem);letter-spacing:0.4rem;color:#0a0a0a;margin-top:1.5rem;opacity:0}
+.preloader.exit{animation:preloaderExit 1.2s cubic-bezier(0.77,0,0.175,1) forwards}
+@keyframes preloaderExit{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+
+/* CURSOR (solo desktop) */
+.cursor-dot,.cursor-ring{display:none}
+.cursor-dot{position:fixed;width:6px;height:6px;background:#c9a961;border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(245,245,240,0.5);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.4s cubic-bezier(0.22,1,0.36,1),height 0.4s cubic-bezier(0.22,1,0.36,1),border-color 0.3s,background 0.3s;mix-blend-mode:difference}
+.cursor-dot.hover{width:0;height:0}
+.cursor-ring.hover{width:80px;height:80px;background:rgba(201,169,97,0.15);border-color:#c9a961}
+.cursor-ring.viewing{width:100px;height:100px;background:rgba(201,169,97,0.1)}
+.cursor-ring.viewing::after{content:'VER';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.2rem;color:#c9a961}
+
+/* GRAIN */
+.grain{display:none}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:9998;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-10%)}20%{transform:translate(-15%,5%)}30%{transform:translate(7%,-25%)}40%{transform:translate(-5%,25%)}50%{transform:translate(-15%,10%)}60%{transform:translate(15%,0)}70%{transform:translate(0,15%)}80%{transform:translate(3%,35%)}90%{transform:translate(-10%,10%)}}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:9990;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;transition:all 0.5s cubic-bezier(0.22,1,0.36,1);transform:translateY(0);background:linear-gradient(to bottom,rgba(10,10,10,0.6),transparent)}
+.navbar.scrolled{background:rgba(10,10,10,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:0.8rem 1.5rem;border-bottom:1px solid rgba(201,169,97,0.15)}
+.navbar.hidden{transform:translateY(-100%)}
+.navbar-left{display:flex;align-items:center}
+.navbar-logo{width:40px;height:auto;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);filter:drop-shadow(0 0 10px rgba(201,169,97,0.3))}
+.navbar-logo:hover{transform:scale(1.05)}
+.navbar-right{display:flex;align-items:center;gap:1rem}
+.navbar-cta{font-family:'Bebas Neue',sans-serif;font-size:clamp(0.75rem,2.5vw,0.9rem);letter-spacing:0.2rem;color:#c9a961;background:transparent;border:1px solid #c9a961;padding:0.5rem clamp(0.8rem,2.5vw,1.8rem);text-decoration:none;text-transform:uppercase;position:relative;overflow:hidden;transition:color 0.4s cubic-bezier(0.22,1,0.36,1);cursor:auto}
+.navbar-cta::before{content:'';position:absolute;inset:0;background:#c9a961;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);z-index:-1}
+.navbar-cta:hover{color:#0a0a0a}
+.navbar-cta:hover::before{transform:translateY(0)}
+
+/* HAMBURGUESA */
+.hamburger{width:32px;height:24px;position:relative;cursor:auto;background:none;border:none;padding:0;z-index:10000}
+.hamburger span{display:block;position:absolute;left:0;width:100%;height:2px;background:#c9a961;transition:all 0.4s cubic-bezier(0.22,1,0.36,1)}
+.hamburger span:nth-child(1){top:0}
+.hamburger span:nth-child(2){top:50%;transform:translateY(-50%)}
+.hamburger span:nth-child(3){bottom:0}
+.hamburger.active span:nth-child(1){top:50%;transform:translateY(-50%) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(20px)}
+.hamburger.active span:nth-child(3){bottom:50%;transform:translateY(50%) rotate(-45deg)}
+
+/* MENU OVERLAY (SIN X, FONDO NÍTIDO) */
+.menu-overlay{position:fixed;inset:0;background:rgba(10,10,10,0.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);z-index:9980;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity 0.45s ease,visibility 0.45s ease}
+.menu-overlay.open{opacity:1;visibility:visible}
+.menu-overlay::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(201,169,97,0.03) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(201,169,97,0.03) 50%,transparent 50.5%);background-size:60px 60px;pointer-events:none}
+.menu-overlay::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,97,0.3),transparent)}
+.menu-links{list-style:none;display:flex;flex-direction:column;align-items:center;gap:0.4rem;position:relative;z-index:2;padding:2rem}
+.menu-link{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,6vw,2.4rem);color:#f5f5f0;text-decoration:none;letter-spacing:0.25rem;text-transform:uppercase;position:relative;padding:0.35rem 1rem;opacity:0;transform:translateY(24px);transition:color 0.3s ease,transform 0.45s cubic-bezier(0.22,1,0.36,1),letter-spacing 0.3s ease;cursor:auto}
+.menu-overlay.open .menu-link{opacity:1;transform:translateY(0)}
+.menu-link:nth-child(1){transition-delay:.06s}
+.menu-link:nth-child(2){transition-delay:.10s}
+.menu-link:nth-child(3){transition-delay:.14s}
+.menu-link:nth-child(4){transition-delay:.18s}
+.menu-link:nth-child(5){transition-delay:.22s}
+.menu-link:nth-child(6){transition-delay:.26s}
+.menu-link:nth-child(7){transition-delay:.30s}
+.menu-link::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:1px;background:#c9a961;transition:width 0.4s cubic-bezier(0.22,1,0.36,1),left 0.4s}
+.menu-link:hover{color:#c9a961;letter-spacing:0.35rem}
+.menu-link:hover::after{width:100%;left:0}
+.menu-footer{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity 0.4s ease 0.4s;width:90%}
+.menu-overlay.open .menu-footer{opacity:1}
+.menu-footer-info{color:#888;font-size:0.62rem;letter-spacing:0.2rem;margin-bottom:0.7rem}
+.menu-footer-social{display:flex;gap:1.2rem;justify-content:center}
+.menu-footer-social a{color:#c9a961;text-decoration:none;font-size:0.62rem;letter-spacing:0.15rem;text-transform:uppercase;transition:color 0.3s}
+.menu-footer-social a:hover{color:#f5f5f0}
+
+/* HERO */
+.hero{position:relative;width:100%;height:100vh;overflow:hidden;z-index:2}
+.hero-video-wrapper{position:absolute;inset:0;overflow:hidden}
+.hero-video{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;transform:translate(-50%,-50%) scale(1.1);object-fit:cover;z-index:1;filter:brightness(0.75) contrast(1.15) saturate(1.1);animation:kenBurns 20s ease-in-out infinite alternate}
+@keyframes kenBurns{0%{transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1.25)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.4),rgba(10,10,10,0.6) 50%,rgba(10,10,10,0.95));z-index:2}
+.hero-content{position:relative;z-index:3;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
+.hero-logo{width:100px;height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 0 30px rgba(201,169,97,0.5));opacity:0;transform:translateY(-30px)}
+.hero-logo.visible{animation:fadeInDown 1.4s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-title-wrapper{overflow:hidden;margin-bottom:0.5rem;width:100%}
+.hero-title{width:100%;max-width:600px;height:auto;display:block;margin:0 auto;transform-origin:center;opacity:0;transform:translateY(100%);filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(201,169,97,0.25))}
+.hero-title.visible{animation:revealUp 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s forwards}
+.hero-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.6rem);color:#c9a961;margin-bottom:0.8rem;opacity:0;transform:translateY(20px)}
+.hero-subtitle.visible{animation:fadeInUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.6s forwards}
+.hero-location{font-size:clamp(0.7rem,2.5vw,0.75rem);color:#888;letter-spacing:0.3rem;text-transform:uppercase;margin-bottom:2.5rem;opacity:0}
+.hero-location.visible{animation:fadeInUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.8s forwards}
+.magnetic{display:inline-block;position:relative;transition:transform 0.3s cubic-bezier(0.22,1,0.36,1)}
+.hero-cta{display:inline-block;background:transparent;color:#c9a961;border:1px solid #c9a961;padding:1rem 2.5rem;text-decoration:none;font-weight:500;font-size:clamp(0.75rem,2.5vw,0.85rem);letter-spacing:0.25rem;text-transform:uppercase;position:relative;overflow:hidden;transition:color 0.5s;opacity:0;transform:translateY(20px);cursor:auto}
+.hero-cta.visible{animation:fadeInUp 1.2s cubic-bezier(0.22,1,0.36,1) 1s forwards}
+.hero-cta::before{content:'';position:absolute;inset:0;background:#c9a961;transform:translateY(100%);transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);z-index:-1}
+.hero-cta:hover{color:#0a0a0a}
+.hero-cta:hover::before{transform:translateY(0)}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revealUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE GIGANTE */
+.marquee-section{padding:3rem 0;background:#0a0a0a;border-top:1px solid rgba(201,169,97,0.15);border-bottom:1px solid rgba(201,169,97,0.15);overflow:hidden;position:relative;z-index:2}
+.marquee-track-text{display:flex;width:max-content;animation:marqueeText 25s linear infinite}
+.marquee-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,12vw,9rem);color:transparent;-webkit-text-stroke:1px rgba(201,169,97,0.3);letter-spacing:0.1rem;white-space:nowrap;padding:0 1rem;line-height:1}
+.marquee-text.filled{color:#c9a961;-webkit-text-stroke:0}
+@keyframes marqueeText{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* DIVISOR */
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,97,0.4),transparent);position:relative}
+.divider::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:1px;background:#c9a961;box-shadow:0 0 20px #c9a961,0 0 40px rgba(201,169,97,0.5)}
+
+/* SECCIONES GENERALES */
+section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-margin-top:90px}
+.section-header{text-align:center;margin-bottom:3rem;padding:0 1.5rem;position:relative;z-index:2}
+.eyebrow{font-size:0.7rem;color:#c9a961;letter-spacing:0.4rem;text-transform:uppercase;margin-bottom:1.2rem;display:inline-block;position:relative}
+.eyebrow::before,.eyebrow::after{content:'';position:absolute;top:50%;width:40px;height:1px;background:#c9a961}
+.eyebrow::before{right:calc(100% + 1rem)}
+.eyebrow::after{left:calc(100% + 1rem)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,10vw,6rem);color:#f5f5f0;letter-spacing:0.15rem;margin-bottom:1rem;font-weight:400;line-height:1}
+.section-desc{color:#888;font-size:0.95rem;font-weight:300;max-width:500px;margin:0 auto;line-height:1.7}
+.bg-text{position:absolute;top:4rem;left:50%;transform:translateX(-50%);font-family:'UnifrakturMaguntia',cursive;font-size:clamp(3.5rem,16vw,11rem);color:rgba(201,169,97,0.09);letter-spacing:0.05rem;white-space:normal;text-align:center;width:95%;pointer-events:none;z-index:0;line-height:0.9;text-shadow:0 0 15px rgba(201,169,97,0.15),0 0 30px rgba(201,169,97,0.08);animation:bgGlow 4s ease-in-out infinite alternate}
+@keyframes bgGlow{0%{color:rgba(201,169,97,0.06);text-shadow:0 0 10px rgba(201,169,97,0.1),0 0 20px rgba(201,169,97,0.05)}100%{color:rgba(201,169,97,0.13);text-shadow:0 0 15px rgba(201,169,97,0.2),0 0 30px rgba(201,169,97,0.1)}}
+
+/* ESTILOS */
+.styles-section{padding:6rem 0 5rem}
+.marquee-container{width:100%;overflow:hidden;position:relative;padding:2rem 0;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
+.marquee-track{display:flex;gap:1.5rem;width:max-content;animation:scroll 50s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.style-card{flex:0 0 280px;height:420px;position:relative;overflow:hidden;border-radius:2px;background:#111;transform-style:preserve-3d;transition:transform 0.8s cubic-bezier(0.22,1,0.36,1),box-shadow 0.8s ease;will-change:transform;cursor:auto}
+.style-card:hover{box-shadow:0 40px 80px -20px rgba(201,169,97,0.3),0 0 0 1px rgba(201,169,97,0.4);z-index:10}
+.style-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.5s cubic-bezier(0.22,1,0.36,1),filter 0.8s ease;filter:grayscale(0.4) brightness(0.8)}
+.style-card:hover img{transform:scale(1.15);filter:grayscale(0) brightness(1)}
+.style-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.98),rgba(10,10,10,0.6) 40%,rgba(10,10,10,0.1) 70%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 1.5rem}
+.style-tag{font-size:0.6rem;color:#c9a961;letter-spacing:0.3rem;text-transform:uppercase;margin-bottom:0.8rem;opacity:0;transform:translateY(20px);transition:all 0.6s cubic-bezier(0.22,1,0.36,1) 0.1s}
+.style-card:hover .style-tag{opacity:1;transform:translateY(0)}
+.style-card-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#f5f5f0;letter-spacing:0.1rem;margin-bottom:0.6rem;font-weight:400;transition:color 0.5s,transform 0.6s cubic-bezier(0.22,1,0.36,1);transform-origin:left}
+.style-card:hover .style-card-title{color:#c9a961;transform:translateX(10px)}
+.style-card-desc{color:#aaa;font-size:0.85rem;line-height:1.5;font-weight:300;max-height:0;opacity:0;overflow:hidden;transition:all 0.7s cubic-bezier(0.22,1,0.36,1)}
+.style-card:hover .style-card-desc{max-height:80px;opacity:1;margin-bottom:1rem}
+.style-link{display:inline-flex;align-items:center;gap:0.8rem;font-size:0.65rem;color:#c9a961;letter-spacing:0.25rem;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(20px);transition:all 0.6s cubic-bezier(0.22,1,0.36,1) 0.15s}
+.style-card:hover .style-link{opacity:1;transform:translateY(0)}
+.style-link-line{width:0;height:1px;background:#c9a961;transition:width 0.5s cubic-bezier(0.22,1,0.36,1)}
+.style-card:hover .style-link-line{width:30px}
+
+/* CARRUSEL INFINITO (genérico) */
+.carousel-viewport{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:0 1.5rem 1rem;cursor:grab;position:relative;z-index:2}
+.carousel-viewport::-webkit-scrollbar{display:none}
+.carousel-viewport:active{cursor:grabbing}
+.carousel-track{display:flex;gap:1.5rem;width:max-content}
+
+/* ARTISTAS */
+.artists-section{padding:6rem 0 5rem}
+.artist-card{flex:0 0 300px;position:relative;height:480px;overflow:hidden;border-radius:2px;background:#111;transform-style:preserve-3d;transition:transform 0.8s cubic-bezier(0.22,1,0.36,1),box-shadow 0.8s ease;will-change:transform;cursor:auto;border:1px solid rgba(201,169,97,0.1)}
+.artist-card:hover{box-shadow:0 40px 80px -20px rgba(201,169,97,0.3),0 0 0 1px rgba(201,169,97,0.4)}
+.artist-image-wrapper{position:absolute;inset:0;overflow:hidden}
+.artist-image{width:100%;height:100%;object-fit:cover;filter:grayscale(0.3) brightness(0.85);transition:filter 0.8s ease,transform 1.5s cubic-bezier(0.22,1,0.36,1)}
+.artist-card:hover .artist-image{filter:grayscale(0) brightness(1);transform:scale(1.08)}
+.artist-pixelate{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 0.4s ease}
+.artist-card:hover .artist-pixelate{opacity:1}
+.artist-pixelate canvas{width:100%;height:100%;display:block}
+.artist-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.98),rgba(10,10,10,0.7) 40%,rgba(10,10,10,0.2) 70%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;z-index:3}
+.artist-tag{font-size:0.6rem;color:#c9a961;letter-spacing:0.3rem;text-transform:uppercase;margin-bottom:0.8rem;opacity:0;transform:translateY(20px);transition:all 0.6s cubic-bezier(0.22,1,0.36,1) 0.1s}
+.artist-card:hover .artist-tag{opacity:1;transform:translateY(0)}
+.artist-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#f5f5f0;letter-spacing:0.1rem;margin-bottom:0.3rem;font-weight:400;transition:color 0.5s,transform 0.6s cubic-bezier(0.22,1,0.36,1);transform-origin:left}
+.artist-card:hover .artist-name{color:#c9a961;transform:translateX(8px)}
+.artist-style{font-family:'Playfair Display',serif;font-style:italic;color:#c9a961;font-size:0.9rem;margin-bottom:0.5rem;opacity:0;transform:translateY(10px);transition:all 0.5s cubic-bezier(0.22,1,0.36,1) 0.15s}
+.artist-card:hover .artist-style{opacity:1;transform:translateY(0)}
+.artist-exp{color:#888;font-size:0.75rem;letter-spacing:0.1rem;margin-bottom:1rem;opacity:0;transform:translateY(10px);transition:all 0.5s cubic-bezier(0.22,1,0.36,1) 0.2s}
+.artist-card:hover .artist-exp{opacity:1;transform:translateY(0)}
+.artist-link{display:inline-flex;align-items:center;gap:0.8rem;font-size:0.65rem;color:#c9a961;letter-spacing:0.25rem;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(20px);transition:all 0.6s cubic-bezier(0.22,1,0.36,1) 0.25s}
+.artist-card:hover .artist-link{opacity:1;transform:translateY(0)}
+.artist-link-line{width:0;height:1px;background:#c9a961;transition:width 0.5s cubic-bezier(0.22,1,0.36,1)}
+.artist-card:hover .artist-link-line{width:30px}
+
+/* ESTUDIO */
+.studio-section{padding:6rem 0 5rem}
+.studio-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:0 1.5rem;margin-bottom:4rem;position:relative;z-index:2}
+.stat-item{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(201,169,97,0.15);border-radius:2px;background:rgba(17,17,17,0.4);transition:all 0.4s ease;opacity:0;transform:translateY(30px)}
+.stat-item.revealed{opacity:1;transform:translateY(0)}
+.stat-item:hover{border-color:rgba(201,169,97,0.4);transform:translateY(-4px)}
+.stat-number{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,8vw,3.5rem);color:#c9a961;line-height:1;margin-bottom:0.4rem}
+.stat-number .plus{font-size:0.6em;vertical-align:super}
+.stat-label{font-size:0.7rem;color:#888;letter-spacing:0.15rem;text-transform:uppercase}
+.studio-slide{flex:0 0 320px;position:relative;overflow:hidden;border-radius:2px;border:1px solid rgba(201,169,97,0.15);height:280px}
+.studio-slide.featured{flex:0 0 460px;height:340px}
+.studio-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(0.3) brightness(0.9);transition:all 0.6s ease}
+.studio-slide:hover img{filter:grayscale(0) brightness(1);transform:scale(1.05)}
+.studio-slide-caption{position:absolute;bottom:1rem;left:1rem;background:rgba(10,10,10,0.9);backdrop-filter:blur(10px);padding:0.6rem 1rem;border:1px solid rgba(201,169,97,0.3);border-radius:2px}
+.studio-slide-caption span{font-family:'Bebas Neue',sans-serif;font-size:0.75rem;color:#f5f5f0;letter-spacing:0.15rem}
+.studio-features{display:grid;grid-template-columns:1fr;gap:1.5rem;padding:3rem 1.5rem 0;position:relative;z-index:2}
+.feature-card{padding:2rem;border:1px solid rgba(201,169,97,0.15);border-radius:2px;background:rgba(17,17,17,0.4);transition:all 0.4s ease;opacity:0;transform:translateY(30px)}
+.feature-card.revealed{opacity:1;transform:translateY(0)}
+.feature-card:hover{border-color:rgba(201,169,97,0.4);transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;border:1px solid rgba(201,169,97,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;color:#c9a961}
+.feature-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#f5f5f0;letter-spacing:0.12rem;margin-bottom:0.8rem;font-weight:400}
+.feature-card p{color:#888;font-size:0.85rem;line-height:1.6;font-weight:300}
+
+/* TESTIMONIOS */
+.testimonials-section{padding:6rem 0 5rem}
+.google-badge{display:inline-flex;flex-direction:column;align-items:center;gap:0.8rem;background:rgba(201,169,97,0.06);border:1px solid rgba(201,169,97,0.2);padding:1rem 1.5rem;border-radius:4px;margin-top:2rem;transition:all 0.4s ease;text-align:center}
+.google-badge:hover{background:rgba(201,169,97,0.1);border-color:rgba(201,169,97,0.4);transform:translateY(-2px)}
+.google-rating{display:flex;align-items:center;gap:0.5rem}
+.google-score{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#c9a961;line-height:1}
+.google-stars{display:flex;gap:2px}
+.google-stars svg{width:16px;height:16px;fill:#c9a961}
+.google-info{display:flex;flex-direction:column;align-items:center;border-top:1px solid rgba(201,169,97,0.2);padding-top:0.6rem}
+.google-count{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;color:#f5f5f0;letter-spacing:0.1rem}
+.google-label{font-size:0.65rem;color:#888;letter-spacing:0.15rem;text-transform:uppercase}
+.testimonial-card{flex:0 0 320px;background:rgba(17,17,17,0.6);border:1px solid rgba(201,169,97,0.1);border-radius:2px;padding:2rem;position:relative;transition:all 0.6s cubic-bezier(0.22,1,0.36,1)}
+.testimonial-card:hover{border-color:rgba(201,169,97,0.3);transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(201,169,97,0.15)}
+.testimonial-quote{position:absolute;top:1rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:4rem;color:rgba(201,169,97,0.15);line-height:1;pointer-events:none}
+.testimonial-stars{display:flex;gap:2px;margin-bottom:1.2rem}
+.testimonial-stars svg{width:14px;height:14px;fill:#c9a961}
+.testimonial-text{color:#d5d5d0;font-size:0.9rem;line-height:1.6;font-weight:300;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:1rem;padding-top:1.2rem;border-top:1px solid rgba(201,169,97,0.1)}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#c9a961,#8a7340);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#0a0a0a;flex-shrink:0}
+.testimonial-author-info{display:flex;flex-direction:column;gap:0.15rem}
+.testimonial-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#f5f5f0;letter-spacing:0.1rem}
+.testimonial-style{font-size:0.7rem;color:#c9a961;letter-spacing:0.1rem;text-transform:uppercase}
+.testimonial-date{font-size:0.65rem;color:#666}
+
+/* VIDEOS */
+.videos-section{padding:6rem 0 5rem}
+.video-tile{flex:0 0 240px;position:relative;overflow:hidden;border-radius:2px;border:1px solid rgba(201,169,97,0.15);background:#111;cursor:auto;aspect-ratio:9/16;transition:border-color 0.4s ease,box-shadow 0.6s ease}
+.video-tile:hover{border-color:rgba(201,169,97,0.45);box-shadow:0 30px 70px -25px rgba(201,169,97,0.3);z-index:10}
+.video-tile video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(0.35) brightness(0.8);transition:filter 0.7s ease,transform 1.4s cubic-bezier(0.22,1,0.36,1)}
+.video-tile:hover video,.video-tile.playing video{filter:grayscale(0) brightness(1);transform:scale(1.06)}
+.video-tile .video-poster{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#111;z-index:1;transition:opacity 0.6s ease}
+.video-tile.playing .video-poster{opacity:0;pointer-events:none}
+.video-tile .video-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.9),rgba(10,10,10,0.25) 45%,transparent 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;z-index:2;pointer-events:none}
+.video-tile .video-tag{font-size:0.55rem;color:#c9a961;letter-spacing:0.3rem;text-transform:uppercase;margin-bottom:0.4rem;opacity:0;transform:translateY(15px);transition:all 0.5s cubic-bezier(0.22,1,0.36,1) 0.05s}
+.video-tile .video-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#f5f5f0;letter-spacing:0.1rem;line-height:1;transition:color 0.4s,transform 0.5s cubic-bezier(0.22,1,0.36,1)}
+.video-tile .video-subtitle{font-family:'Playfair Display',serif;font-style:italic;color:#c9a961;font-size:0.8rem;margin-top:0.3rem;opacity:0;transform:translateY(15px);transition:all 0.5s cubic-bezier(0.22,1,0.36,1) 0.12s}
+.video-tile:hover .video-tag,.video-tile:hover .video-subtitle{opacity:1;transform:translateY(0)}
+.video-tile:hover .video-title{color:#c9a961;transform:translateX(8px)}
+.video-tile .play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);width:48px;height:48px;border:1px solid rgba(245,245,240,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:3;opacity:0.9;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);pointer-events:none;backdrop-filter:blur(4px);background:rgba(10,10,10,0.2)}
+.video-tile .play-icon::before{content:'';width:0;height:0;border-left:12px solid #f5f5f0;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.video-tile:hover .play-icon,.video-tile.playing .play-icon{opacity:0;transform:translate(-50%,-50%) scale(1.3)}
+
+/* FAQ */
+.faq-section{padding:6rem 0 5rem}
+.faq-container{max-width:900px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:2}
+.faq-item{border:1px solid rgba(201,169,97,0.15);border-radius:2px;margin-bottom:0.8rem;background:rgba(17,17,17,0.4);overflow:hidden;transition:all 0.4s ease;opacity:0;transform:translateY(20px)}
+.faq-item.revealed{opacity:1;transform:translateY(0)}
+.faq-item:hover{border-color:rgba(201,169,97,0.3)}
+.faq-item.active{border-color:rgba(201,169,97,0.5);background:rgba(17,17,17,0.7)}
+.faq-question{padding:1.2rem 1.5rem;cursor:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none}
+.faq-question h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:#f5f5f0;letter-spacing:0.08rem;font-weight:400;transition:color 0.3s}
+.faq-item.active .faq-question h3{color:#c9a961}
+.faq-icon{width:28px;height:28px;border:1px solid rgba(201,169,97,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;transition:all 0.4s cubic-bezier(0.22,1,0.36,1)}
+.faq-icon::before,.faq-icon::after{content:'';position:absolute;background:#c9a961;transition:transform 0.4s}
+.faq-icon::before{width:10px;height:1px}
+.faq-icon::after{width:1px;height:10px}
+.faq-item.active .faq-icon{background:#c9a961;border-color:#c9a961;transform:rotate(45deg)}
+.faq-item.active .faq-icon::before,.faq-item.active .faq-icon::after{background:#0a0a0a}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.22,1,0.36,1)}
+.faq-answer-inner{padding:0 1.5rem 1.2rem;color:#aaa;font-size:0.85rem;line-height:1.7;font-weight:300}
+.faq-answer-inner strong{color:#c9a961;font-weight:500}
+
+/* CONTACTO */
+.contact-section{padding:6rem 0 4rem}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:2rem;padding:0 1.5rem;position:relative;z-index:2;max-width:1400px;margin:0 auto}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-block{background:rgba(17,17,17,0.6);border:1px solid rgba(201,169,97,0.1);border-radius:2px;padding:1.5rem;transition:all 0.4s ease;opacity:0;transform:translateY(30px)}
+.contact-block.revealed{opacity:1;transform:translateY(0)}
+.contact-block:hover{border-color:rgba(201,169,97,0.3);transform:translateY(-4px)}
+.contact-block-label{font-size:0.6rem;color:#c9a961;letter-spacing:0.3rem;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem}
+.contact-block-label::before{content:'';width:6px;height:6px;background:#c9a961;border-radius:50%;box-shadow:0 0 10px #c9a961}
+.contact-block-value{color:#f5f5f0;font-size:1rem;line-height:1.5;font-weight:300}
+.contact-block-value a{color:#f5f5f0;text-decoration:none;transition:color 0.3s}
+.contact-block-value a:hover{color:#c9a961}
+.status-indicator{display:inline-flex;align-items:center;gap:0.5rem;padding:0.4rem 0.8rem;border-radius:2px;font-size:0.7rem;letter-spacing:0.15rem;text-transform:uppercase;font-family:'Bebas Neue',sans-serif;margin-top:0.8rem}
+.status-indicator.open{background:rgba(76,175,80,0.1);color:#4caf50;border:1px solid rgba(76,175,80,0.3)}
+.status-indicator.closed{background:rgba(244,67,54,0.1);color:#f44336;border:1px solid rgba(244,67,54,0.3)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hours-list{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.hours-list li{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid rgba(201,169,97,0.08);font-size:0.85rem;color:#d5d5d0}
+.hours-list li:last-child{border-bottom:none}
+.hours-list li.today{color:#c9a961;font-weight:500}
+.hours-list li.today::before{content:'';width:4px;height:4px;background:#c9a961;border-radius:50%;margin-right:0.6rem}
+.hours-list li.closed{color:#666}
+.hours-day{font-family:'Bebas Neue',sans-serif;letter-spacing:0.1rem}
+.hours-time{font-size:0.8rem;color:#888}
+.hours-list li.today .hours-time{color:#c9a961}
+.social-links{display:flex;gap:0.8rem;margin-top:0.5rem}
+.social-link{width:40px;height:40px;border:1px solid rgba(201,169,97,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;color:#c9a961;text-decoration:none;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);position:relative;overflow:hidden;cursor:auto}
+.social-link::before{content:'';position:absolute;inset:0;background:#c9a961;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);z-index:-1}
+.social-link:hover{color:#0a0a0a;border-color:#c9a961;transform:translateY(-3px)}
+.social-link:hover::before{transform:translateY(0)}
+.social-link svg{width:18px;height:18px;fill:currentColor}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:0.6rem;background:#25D366;color:#fff;padding:0.8rem 1.5rem;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.12rem;border-radius:2px;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);margin-top:0.5rem;cursor:auto}
+.whatsapp-btn:hover{background:#1ebe57;transform:translateY(-3px);box-shadow:0 15px 30px -10px rgba(37,211,102,0.4)}
+.whatsapp-btn svg{width:18px;height:18px;fill:currentColor}
+.contact-map{position:relative;border-radius:2px;overflow:hidden;border:1px solid rgba(201,169,97,0.3);min-height:350px;opacity:0;transform:translateX(30px);transition:all 0.8s cubic-bezier(0.22,1,0.36,1);background:#0a0a0a}
+.contact-map.revealed{opacity:1;transform:translateX(0)}
+.contact-map::before{content:'';position:absolute;inset:0;border:1px solid rgba(201,169,97,0.2);pointer-events:none;z-index:3}
+.contact-map::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(201,169,97,0.05) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(201,169,97,0.05) 50%,transparent 50.5%);background-size:50px 50px;pointer-events:none;z-index:2;opacity:0.5}
+.map-corner{position:absolute;width:24px;height:24px;border:2px solid #c9a961;z-index:4;pointer-events:none}
+.map-corner.tl{top:0;left:0;border-right:none;border-bottom:none}
+.map-corner.tr{top:0;right:0;border-left:none;border-bottom:none}
+.map-corner.bl{bottom:0;left:0;border-right:none;border-top:none}
+.map-corner.br{bottom:0;right:0;border-left:none;border-top:none}
+.map-scan-line{position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(201,169,97,0.8),transparent);z-index:4;animation:scanLine 4s ease-in-out infinite;pointer-events:none}
+@keyframes scanLine{0%,100%{top:0;opacity:0}10%,90%{opacity:1}50%{top:100%}}
+.map-coords{position:absolute;top:1rem;left:1rem;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);padding:0.6rem 0.9rem;border:1px solid rgba(201,169,97,0.3);border-radius:2px;z-index:5;font-family:'Courier New',monospace;font-size:0.65rem;color:#c9a961;pointer-events:none}
+.map-coords::before{content:'◉ TARGET ACQUIRED';display:block;font-family:'Bebas Neue',sans-serif;font-size:0.75rem;color:#f5f5f0;letter-spacing:0.12rem;margin-bottom:0.2rem}
+.map-overlay-badge{position:absolute;bottom:1rem;left:1rem;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);padding:0.6rem 0.9rem;border:1px solid rgba(201,169,97,0.3);border-radius:2px;z-index:5;display:flex;align-items:center;gap:0.5rem}
+.map-overlay-badge svg{width:14px;height:14px;fill:#c9a961;animation:pulse 2s ease-in-out infinite}
+.map-overlay-badge span{font-family:'Bebas Neue',sans-serif;font-size:0.75rem;color:#f5f5f0;letter-spacing:0.1rem}
+#map{width:100%;height:100%;min-height:350px;background:#0a0a0a;filter:grayscale(0.3) contrast(1.1);transition:filter 0.6s ease;z-index:1}
+.contact-map:hover #map{filter:grayscale(0) contrast(1.15)}
+.leaflet-container{background:#0a0a0a;font-family:'Inter',sans-serif}
+.leaflet-control-zoom a{background:rgba(10,10,10,0.9) !important;color:#c9a961 !important;border-color:rgba(201,169,97,0.3) !important}
+.leaflet-control-zoom a:hover{background:#c9a961 !important;color:#0a0a0a !important}
+.leaflet-control-attribution{background:rgba(10,10,10,0.8) !important;color:#666 !important;font-size:0.6rem !important}
+.leaflet-control-attribution a{color:#c9a961 !important}
+.custom-pin{background:transparent !important;border:none !important}
+
+/* CTA */
+.cta-section{padding:5rem 1.5rem;text-align:center;border-top:1px solid rgba(201,169,97,0.15);border-bottom:1px solid rgba(201,169,97,0.15)}
+.cta-bg-image{position:absolute;inset:0;background-image:url('/static/images/ink/ink01.jpg');background-size:cover;background-position:center;filter:grayscale(0.3) brightness(0.55) contrast(1.15) saturate(1.2);z-index:0;animation:ctaKenBurns 20s ease-in-out infinite alternate}
+@keyframes ctaKenBurns{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+.cta-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,10,0.3),rgba(10,10,10,0.7)),linear-gradient(to bottom,rgba(10,10,10,0.4),rgba(10,10,10,0.2) 50%,rgba(10,10,10,0.6));z-index:1}
+.cta-section h2,.cta-section p,.cta-button{position:relative;z-index:2}
+.cta-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,10vw,7rem);color:#f5f5f0;letter-spacing:0.15rem;margin-bottom:1.2rem;font-weight:400;text-shadow:0 0 40px rgba(201,169,97,0.3)}
+.cta-section p{color:#d5d5d0;font-size:1rem;font-weight:300;max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+.cta-button{display:inline-block;background:#c9a961;color:#0a0a0a;padding:1rem 2.5rem;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:clamp(0.9rem,3vw,1.2rem);letter-spacing:0.25rem;text-transform:uppercase;border-radius:2px;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);position:relative;overflow:hidden;cursor:auto}
+.cta-button::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:#f5f5f0;border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s ease,height 0.6s ease;z-index:-1}
+.cta-button:hover{transform:scale(1.05);box-shadow:0 20px 40px -10px rgba(201,169,97,0.5)}
+.cta-button:hover::before{width:300px;height:300px}
+
+/* FOOTER */
+.footer{padding:4rem 1.5rem 2rem;background:#050505;text-align:center;position:relative;z-index:2}
+.footer-logo-wrapper{display:inline-flex;align-items:center;justify-content:center;width:90px;height:90px;background:#f5f5f0;border-radius:50%;margin-bottom:1.5rem;box-shadow:0 0 30px rgba(201,169,97,0.2),0 0 60px rgba(201,169,97,0.1);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),box-shadow 0.4s ease}
+.footer-logo-wrapper:hover{transform:scale(1.08) rotate(5deg);box-shadow:0 0 40px rgba(201,169,97,0.4),0 0 80px rgba(201,169,97,0.2)}
+.footer-logo{width:55px;height:auto;opacity:1}
+.footer-text{color:#555;font-size:0.7rem;letter-spacing:0.2rem;margin-bottom:1.5rem}
+.footer-links{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.footer-link{color:#888;text-decoration:none;font-size:0.75rem;letter-spacing:0.08rem;transition:color 0.3s;cursor:auto}
+.footer-link:hover{color:#c9a961}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(201,169,97,0.1);color:#444;font-size:0.65rem}
+
+/* TABLET 768px+ */
+@media (min-width: 768px) {
+    body{cursor:none}
+    a,button,.style-card,.artist-card,.magnetic,.faq-question,.video-tile,.carousel-viewport{cursor:none}
+    .carousel-viewport:active{cursor:none}
+    .cursor-dot,.cursor-ring,.grain{display:block}
+    .navbar{padding:1.5rem 2.5rem}
+    .navbar.scrolled{padding:1rem 2.5rem}
+    .navbar-logo{width:45px}
+    .hero-logo{width:120px;margin-bottom:2rem}
+    .hero-title{max-width:700px}
+    .section-header{margin-bottom:4rem;padding:0 2rem}
+    .bg-text{top:6rem;width:85%;font-size:clamp(4rem,12vw,11rem)}
+    section{padding:8rem 0 6rem}
+    .style-card{flex:0 0 340px;height:500px}
+    .style-card-title{font-size:2.4rem}
+    .carousel-viewport{padding:0 2rem 1rem}
+    .artist-card{flex:0 0 360px;height:540px}
+    .artist-name{font-size:2.4rem}
+    .studio-stats{grid-template-columns:repeat(4,1fr);padding:0 2rem;gap:1.5rem;margin-bottom:5rem}
+    .studio-slide{flex:0 0 420px;height:320px}
+    .studio-slide.featured{flex:0 0 560px;height:400px}
+    .studio-features{grid-template-columns:repeat(2,1fr);padding:3rem 2rem 0}
+    .google-badge{flex-direction:row;align-items:center;text-align:left;padding:1rem 2rem}
+    .google-info{border-left:1px solid rgba(201,169,97,0.2);border-top:none;padding-left:1rem;padding-top:0;align-items:flex-start}
+    .testimonial-card{flex:0 0 380px}
+    .video-tile{flex:0 0 280px}
+    .faq-question{padding:1.5rem 2rem}
+    .faq-question h3{font-size:1.2rem}
+    .faq-answer-inner{padding:0 2rem 1.5rem;font-size:0.9rem}
+    .contact-grid{padding:0 2rem;gap:2.5rem}
+    .contact-block{padding:1.8rem}
+    .contact-map,#map{min-height:450px}
+    .cta-section{padding:8rem 2rem}
+    .menu-link{font-size:clamp(1.8rem,5vw,2.8rem)}
+}
+
+/* DESKTOP 1024px+ */
+@media (min-width: 1024px) {
+    .navbar{padding:1.5rem 3rem}
+    .navbar.scrolled{padding:1rem 3rem}
+    .navbar-logo{width:50px}
+    .hero-logo{width:130px}
+    .bg-text{top:6rem;width:80%}
+    .style-card{flex:0 0 420px;height:600px}
+    .style-card-title{font-size:2.8rem}
+    .carousel-viewport{padding:0 4rem 1rem}
+    .artist-card{flex:0 0 420px;height:560px}
+    .artist-name{font-size:2.6rem}
+    .studio-stats{padding:0 4rem}
+    .studio-slide{flex:0 0 460px;height:340px}
+    .studio-slide.featured{flex:0 0 620px;height:440px}
+    .studio-features{grid-template-columns:repeat(3,1fr);padding:4rem 4rem 0}
+    .testimonial-card{flex:0 0 420px}
+    .video-tile{flex:0 0 320px}
+    .contact-grid{grid-template-columns:1fr 1.3fr;padding:0 4rem;gap:3rem}
+    .contact-map,#map{min-height:500px}
+    .cta-section{padding:10rem 2rem}
+    .menu-link{font-size:clamp(2rem,5vw,3rem)}
+}
+</style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-left">
+        <a href="/" class="navbar-logo-link"><img src="/static/images/logo/logoccuervos.png" alt="Tres Cuervos" class="navbar-logo"></a>
+    </div>
+    <div class="navbar-right">
+        <a href="/booking" class="navbar-cta">Reservar</a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<!-- Menú Overlay (SIN X, se cierra con hamburguesa/link/Escape/fuera) -->
+<div class="menu-overlay" id="menuOverlay">
+    <ul class="menu-links">
+        <li><a href="#estilos" class="menu-link">Estilos</a></li>
+        <li><a href="#artistas" class="menu-link">Artistas</a></li>
+        <li><a href="#estudio" class="menu-link">Estudio</a></li>
+        <li><a href="#videos" class="menu-link">Videos</a></li>
+        <li><a href="#testimonios" class="menu-link">Testimonios</a></li>
+        <li><a href="#faq" class="menu-link">FAQ</a></li>
+        <li><a href="#contacto" class="menu-link">Contacto</a></li>
+    </ul>
+    <div class="menu-footer">
+        <div class="menu-footer-info">CL. 17 NTE. #9N-53 · CALI, COLOMBIA</div>
+        <div class="menu-footer-social">
+            <a href="https://www.instagram.com/trescuervosco/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@trescuervosco" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.facebook.com/trescuervosco" target="_blank" rel="noopener">Facebook</a>
+        </div>
+    </div>
+</div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+    <img src="/static/images/logo/logoccuervos.png" alt="Tres Cuervos" class="preloader-logo" id="preloaderLogo">
+    <div class="preloader-line" id="preloaderLine"></div>
+    <div class="preloader-text" id="preloaderText">TRES CUERVOS</div>
+</div>
+
+<div class="grain"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-video-wrapper">
+        <video class="hero-video" autoplay muted loop playsinline poster="/static/images/hero/hero-poster.jpg"><source src="/static/images/hero/videohero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <img src="/static/images/logo/logoccuervos.png" alt="Tres Cuervos Logo" class="hero-logo" id="heroLogo">
+        <div class="hero-title-wrapper"><img src="/static/images/logo/tres-cuervos.png" alt="Tres Cuervos" class="hero-title" id="heroTitle"></div>
+        <p class="hero-subtitle" id="heroSubtitle">Tattoo Studio</p>
+        <p class="hero-location" id="heroLocation">Cali, Colombia</p>
+        <div class="magnetic" id="magneticBtn"><a href="/booking" class="hero-cta" id="heroCta">Reserva tu cita</a></div>
+    </div>
+</section>
+
+<!-- Marquee gigante -->
+<section class="marquee-section">
+    <div class="marquee-track-text">
+        <span class="marquee-text filled">TRES CUERVOS</span><span class="marquee-text">TATTOO STUDIO</span><span class="marquee-text filled">CALI</span><span class="marquee-text">COLOMBIA</span><span class="marquee-text filled">TRES CUERVOS</span><span class="marquee-text">TATTOO STUDIO</span><span class="marquee-text filled">CALI</span><span class="marquee-text">COLOMBIA</span><span class="marquee-text filled">TRES CUERVOS</span><span class="marquee-text">TATTOO STUDIO</span><span class="marquee-text filled">CALI</span><span class="marquee-text">COLOMBIA</span>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Estilos -->
+<section class="styles-section" id="estilos">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Portafolio</span>
+        <h2 class="section-title">NUESTROS ESTILOS</h2>
+        <p class="section-desc">Seis técnicas dominadas por nuestros artistas residentes. Cada estilo, una firma.</p>
+    </div>
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <div class="style-card"><img src="/static/images/gallery/01.webp" alt="Realismo" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">REALISMO</h3><p class="style-card-desc">Retratos y escenas con detalle fotográfico absoluto.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/02.webp" alt="Blackwork" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">BLACKWORK</h3><p class="style-card-desc">Tinta negra sólida, geometría y contraste extremo.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/03.webp" alt="Neotradicional" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">NEOTRADICIONAL</h3><p class="style-card-desc">Líneas audaces con paleta de colores rica y saturada.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/04.webp" alt="Realismo Color" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">REALISMO COLOR</h3><p class="style-card-desc">Vibrante, detallado y lleno de vida sobre la piel.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/05.webp" alt="Dark Art" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">DARK ART</h3><p class="style-card-desc">Oscuridad, misterio y simbolismo con narrativa propia.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/06.webp" alt="New School" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">NEW SCHOOL</h3><p class="style-card-desc">Creatividad sin límites, estilo contemporáneo urbano.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/01.webp" alt="Realismo" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">REALISMO</h3><p class="style-card-desc">Retratos y escenas con detalle fotográfico absoluto.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/02.webp" alt="Blackwork" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">BLACKWORK</h3><p class="style-card-desc">Tinta negra sólida, geometría y contraste extremo.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/03.webp" alt="Neotradicional" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">NEOTRADICIONAL</h3><p class="style-card-desc">Líneas audaces con paleta de colores rica y saturada.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/04.webp" alt="Realismo Color" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">REALISMO COLOR</h3><p class="style-card-desc">Vibrante, detallado y lleno de vida sobre la piel.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/05.webp" alt="Dark Art" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">DARK ART</h3><p class="style-card-desc">Oscuridad, misterio y simbolismo con narrativa propia.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+            <div class="style-card"><img src="/static/images/gallery/06.webp" alt="New School" loading="lazy"><div class="style-card-overlay"><span class="style-tag">Técnica</span><h3 class="style-card-title">NEW SCHOOL</h3><p class="style-card-desc">Creatividad sin límites, estilo contemporáneo urbano.</p><span class="style-link">Ver portafolio<span class="style-link-line"></span></span></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Artistas (CARRUSEL INFINITO) -->
+<section class="artists-section" id="artistas">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Equipo</span>
+        <h2 class="section-title">NUESTROS ARTISTAS</h2>
+        <p class="section-desc">Seis manos, seis visiones. Cada tatuador residente domina su técnica con años de oficio.</p>
+    </div>
+    <div class="carousel-viewport" data-carousel data-speed="0.6">
+        <div class="carousel-track">
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/16.webp" alt="Alexis Cuervo" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">ALEXIS CUERVO</h3><p class="artist-style">Especialista en New School</p><p class="artist-exp">6 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/1.webp" alt="Marcos Silva" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">MARCOS SILVA</h3><p class="artist-style">Especialista en Realismo</p><p class="artist-exp">12 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/4.webp" alt="Diego Ramírez" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">DIEGO RAMÍREZ</h3><p class="artist-style">Especialista en Blackwork</p><p class="artist-exp">9 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/7.webp" alt="Valentina López" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">VALENTINA LÓPEZ</h3><p class="artist-style">Especialista en Neotradicional</p><p class="artist-exp">7 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/10.webp" alt="Andrés Muñoz" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">ANDRÉS MUÑOZ</h3><p class="artist-style">Especialista en Realismo Color</p><p class="artist-exp">10 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+            <div class="artist-card"><div class="artist-image-wrapper"><img src="/static/images/artists/13.webp" alt="Sofía Herrera" class="artist-image" loading="lazy"><div class="artist-pixelate"></div></div><div class="artist-overlay"><span class="artist-tag">Artista Residente</span><h3 class="artist-name">SOFÍA HERRERA</h3><p class="artist-style">Especialista en Dark Art</p><p class="artist-exp">8 años de experiencia</p><span class="artist-link">Ver portafolio<span class="artist-link-line"></span></span></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Estudio (CARRUSEL INFINITO) -->
+<section class="studio-section" id="estudio">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">El Estudio</span>
+        <h2 class="section-title">NUESTRO ESPACIO</h2>
+        <p class="section-desc">Un ambiente diseñado para la concentración, la higiene y la experiencia. Cada detalle importa cuando el arte permanece en tu piel.</p>
+    </div>
+    <div class="studio-stats">
+        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="8">0</span><span class="plus">+</span></div><div class="stat-label">Años de experiencia</div></div>
+        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="2500">0</span><span class="plus">+</span></div><div class="stat-label">Tatuajes realizados</div></div>
+        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="6">0</span></div><div class="stat-label">Artistas residentes</div></div>
+        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="4.9" data-decimal="true">0</span></div><div class="stat-label">Calificación Google</div></div>
+    </div>
+    <div class="carousel-viewport" data-carousel data-speed="0.5">
+        <div class="carousel-track">
+            <div class="studio-slide featured"><img src="/static/images/studio/ao.jpg" alt="Interior del estudio" loading="lazy"><div class="studio-slide-caption"><span>ESTUDIO PRINCIPAL · CALI</span></div></div>
+            <div class="studio-slide"><img src="/static/images/studio/0.jpg" alt="Estación de trabajo" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/01.jpg" alt="Detalle del estudio" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/02.jpg" alt="Ambiente del estudio" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/03.jpg" alt="Espacio de trabajo" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/04.jpg" alt="Detalle del estudio" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/05.jpg" alt="Área de tatuaje" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/06.jpg" alt="Equipo profesional" loading="lazy"></div>
+            <div class="studio-slide"><img src="/static/images/studio/07.jpg" alt="Detalle del estudio" loading="lazy"></div>
+        </div>
+    </div>
+    <div class="studio-features">
+        <div class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>EQUIPOS DE ÚLTIMA GENERACIÓN</h3><p>Máquinas rotary y coil de alta precisión, agujas descartables de grado médico y tintas premium certificadas.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><h3>PROTOCOLO DE HIGIENE ESTÉRIL</h3><p>Superficies desinfectadas entre cada cliente, material 100% desechable, guantes de nitrilo y barreras protectoras.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div><h3>AMBIENTE PRIVADO Y CONFORTABLE</h3><p>Espacio climatizado, música ambiental, iluminación regulable y privacidad total durante tu sesión.</p></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Videos (CARRUSEL INFINITO) -->
+<section class="videos-section" id="videos">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Detrás de la tinta</span>
+        <h2 class="section-title">EL PROCESO</h2>
+        <p class="section-desc">Cada tatuaje es una historia. Mira cómo nacen las piezas, desde la primera línea hasta el detalle final.</p>
+    </div>
+    <div class="carousel-viewport" data-carousel data-speed="0.4">
+        <div class="carousel-track">
+            <div class="video-tile"><div class="video-poster"></div><video src="/static/images/videos/pro1.mp4" muted loop playsinline preload="metadata"></video><div class="play-icon"></div><div class="video-overlay"><span class="video-tag">Sesión en vivo</span><h3 class="video-title">REALISMO</h3><p class="video-subtitle">Detalle fotográfico</p></div></div>
+            <div class="video-tile"><div class="video-poster"></div><video src="/static/images/videos/pro2.mp4" muted loop playsinline preload="metadata"></video><div class="play-icon"></div><div class="video-overlay"><span class="video-tag">Técnica</span><h3 class="video-title">BLACKWORK</h3></div></div>
+            <div class="video-tile"><div class="video-poster"></div><video src="/static/images/videos/pro3.mp4" muted loop playsinline preload="metadata"></video><div class="play-icon"></div><div class="video-overlay"><span class="video-tag">Técnica</span><h3 class="video-title">NEOTRADICIONAL</h3></div></div>
+            <div class="video-tile"><div class="video-poster"></div><video src="/static/images/videos/pro4.mp4" muted loop playsinline preload="metadata"></video><div class="play-icon"></div><div class="video-overlay"><span class="video-tag">Cover-up</span><h3 class="video-title">TRANSFORMACIÓN</h3></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Testimonios (CARRUSEL INFINITO) -->
+<section class="testimonials-section" id="testimonios">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Testimonios</span>
+        <h2 class="section-title">LO QUE DICEN NUESTROS CLIENTES</h2>
+        <p class="section-desc">La confianza se construye con cada tatuaje. Estas son las voces de quienes ya forman parte de la historia de Tres Cuervos.</p>
+        <div class="google-badge">
+            <div class="google-rating"><span class="google-score">4.9</span><div class="google-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div></div>
+            <div class="google-info"><span class="google-count">35 reseñas</span><span class="google-label">Google Maps</span></div>
+        </div>
+    </div>
+    <div class="carousel-viewport" data-carousel data-speed="0.5">
+        <div class="carousel-track">
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">Increíble experiencia. El artista entendió exactamente lo que quería desde la primera consulta. El resultado superó mis expectativas.</p><div class="testimonial-author"><div class="testimonial-avatar">CM</div><div class="testimonial-author-info"><span class="testimonial-name">CAROLINA MENDOZA</span><span class="testimonial-style">Realismo · Brazo</span><span class="testimonial-date">Hace 2 semanas</span></div></div></div>
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">Llevo 3 tatuajes hechos aquí y siempre la misma calidad. La higiene es impecable, los artistas son muy profesionales. 100% recomendado.</p><div class="testimonial-author"><div class="testimonial-avatar">JR</div><div class="testimonial-author-info"><span class="testimonial-name">JUAN RODRÍGUEZ</span><span class="testimonial-style">Blackwork · Espalda</span><span class="testimonial-date">Hace 1 mes</span></div></div></div>
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">Mi primer tatuaje y no pudo haber sido mejor. Me explicaron todo el proceso, me sentí segura en todo momento. Volveré sin duda.</p><div class="testimonial-author"><div class="testimonial-avatar">LV</div><div class="testimonial-author-info"><span class="testimonial-name">LAURA VÁSQUEZ</span><span class="testimonial-style">Neotradicional · Antebrazo</span><span class="testimonial-date">Hace 3 semanas</span></div></div></div>
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">El mejor estudio de Cali sin duda. Ambiente oscuro y cool, artistas con mucho talento. Ya estoy planeando el siguiente.</p><div class="testimonial-author"><div class="testimonial-avatar">AG</div><div class="testimonial-author-info"><span class="testimonial-name">ANDRÉS GÓMEZ</span><span class="testimonial-style">Dark Art · Espalda</span><span class="testimonial-date">Hace 2 meses</span></div></div></div>
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">Fui por recomendación de una amiga y no me arrepiento. La atención al detalle es brutal. Profesionalismo total.</p><div class="testimonial-author"><div class="testimonial-avatar">SP</div><div class="testimonial-author-info"><span class="testimonial-name">SOFÍA PAREDES</span><span class="testimonial-style">Realismo Color · Pierna</span><span class="testimonial-date">Hace 1 mes</span></div></div></div>
+            <div class="testimonial-card"><span class="testimonial-quote">"</span><div class="testimonial-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><p class="testimonial-text">Ambiente increíble, artistas talentosos. Me hice un cover-up y quedó espectacular. Totalmente recomendados.</p><div class="testimonial-author"><div class="testimonial-avatar">DH</div><div class="testimonial-author-info"><span class="testimonial-name">DANIEL HERRERA</span><span class="testimonial-style">New School · Brazo</span><span class="testimonial-date">Hace 3 meses</span></div></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 class="section-title">TODO LO QUE NECESITAS SABER</h2>
+        <p class="section-desc">Resolvemos tus dudas antes de que reserves. Si no encuentras tu respuesta, escríbenos por WhatsApp.</p>
+    </div>
+    <div class="faq-container">
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿CUÁNTO CUESTA UN TATUAJE?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">El precio depende del <strong>tamaño, complejidad y ubicación</strong> del diseño. Agenda una consulta gratuita y te damos un precio exacto sin compromiso.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿DUELE HACERSE UN TATUAJE?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">La mayoría de clientes lo describe como una <strong>molestia manejable</strong>. Usamos técnicas que minimizan la incomodidad y hacemos pausas cuando las necesitas.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿CÓMO DEBO PREPARARME ANTES DE MI CITA?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner"><strong>Dormir bien</strong>, <strong>comer bien</strong>, <strong>hidratarse</strong> y evitar alcohol 24 horas antes. Lleva ropa cómoda.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿CUÁLES SON LOS CUIDADOS POSTERIORES?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">Te entregamos una <strong>guía detallada</strong>. Mantener limpio, hidratar, evitar sol y piscinas 2 semanas. Seguimos tu proceso por WhatsApp.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿CUÁNTO TIEMPO DURA UNA SESIÓN?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">Piezas pequeñas: <strong>1 a 2 horas</strong>. Medianas: <strong>3 a 5 horas</strong>. Grandes requieren varias sesiones.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿PUEDO LLEVAR A ALGUIEN CONMIGO?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">Por <strong>protocolo de higiene</strong>, solo permitimos una persona acompañante. El estudio requiere concentración total.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿QUÉ MÉTODOS DE PAGO ACEPTAN?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner">Aceptamos <strong>efectivo, transferencia, Nequi, Daviplata y tarjetas</strong>. Para piezas grandes pedimos anticipo del 30%.</div></div></div>
+        <div class="faq-item"><div class="faq-question" role="button" tabindex="0" aria-expanded="false"><h3>¿HACEN DISEÑOS PERSONALIZADOS?</h3><div class="faq-icon"></div></div><div class="faq-answer"><div class="faq-answer-inner"><strong>Sí, es nuestra especialidad.</strong> Cada artista trabaja tu idea desde cero. No usamos flash genérico.</div></div></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Contacto -->
+<section class="contact-section" id="contacto">
+    <div class="bg-text">TRES CUERVOS</div>
+    <div class="section-header">
+        <span class="eyebrow">Ubicación</span>
+        <h2 class="section-title">ENCUÉNTRANOS</h2>
+        <p class="section-desc">Visítanos en el corazón de Granada. Un espacio diseñado para crear arte que permanece.</p>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="contact-block"><div class="contact-block-label">Dirección</div><div class="contact-block-value"><a href="https://maps.app.goo.gl/Gxs5mwJZ4HC4FfeB6" target="_blank" rel="noopener">Cl. 17 Nte. #9n-53<br>Granada, Cali<br>Valle del Cauca, Colombia</a></div></div>
+            <div class="contact-block"><div class="contact-block-label">Horario</div><ul class="hours-list" id="hoursList"><li data-day="1"><span class="hours-day">Lunes</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="2"><span class="hours-day">Martes</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="3"><span class="hours-day">Miércoles</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="4"><span class="hours-day">Jueves</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="5"><span class="hours-day">Viernes</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="6"><span class="hours-day">Sábado</span><span class="hours-time">10:30 a.m. – 8:00 p.m.</span></li><li data-day="0" class="closed"><span class="hours-day">Domingo</span><span class="hours-time">Cerrado</span></li></ul><div id="statusIndicator" class="status-indicator"><span class="status-dot"></span><span id="statusText">Verificando...</span></div></div>
+            <div class="contact-block"><div class="contact-block-label">Contacto directo</div><div class="contact-block-value"><a href="tel:+573164867347">+57 316 486 7347</a></div><a href="https://wa.me/573164867347?text=Hola%2C%20quiero%20reservar%20una%20cita%20en%20Tres%20Cuervos" target="_blank" rel="noopener" class="whatsapp-btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>ESCRIBIR POR WHATSAPP</a></div>
+            <div class="contact-block"><div class="contact-block-label">Síguenos</div><div class="social-links"><a href="https://www.instagram.com/trescuervosco/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://www.tiktok.com/@trescuervosco" target="_blank" rel="noopener" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg></a><a href="https://www.facebook.com/trescuervosco" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></div></div>
+        </div>
+        <div class="contact-map">
+            <div class="map-corner tl"></div><div class="map-corner tr"></div><div class="map-corner bl"></div><div class="map-corner br"></div>
+            <div class="map-scan-line"></div>
+            <div class="map-coords">3.461658° N, 76.533302° W<br>ALT: 1,018m · GRID: 17N-9N</div>
+            <div id="map"></div>
+            <div class="map-overlay-badge"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>GRANADA, CALI · SECTOR NORTE</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Final -->
+<section class="cta-section">
+    <div class="cta-bg-image"></div>
+    <div class="cta-overlay"></div>
+    <h2>¿LISTO PARA TU PRÓXIMO TATUAJE?</h2>
+    <p>Reserva tu cita y déjanos crear arte que permanece en tu piel para siempre.</p>
+    <a href="/booking" class="cta-button">RESERVA TU CITA</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-logo-wrapper">
+        <img src="/static/images/logo/logoccuervos.png" alt="Tres Cuervos" class="footer-logo" loading="lazy">
+    </div>
+    <p class="footer-text">TRES CUERVOS TATTOO STUDIO · CALI, COLOMBIA</p>
+    <div class="footer-links"><a href="#estilos" class="footer-link">Estilos</a><a href="#artistas" class="footer-link">Artistas</a><a href="#estudio" class="footer-link">Estudio</a><a href="#videos" class="footer-link">Videos</a><a href="#testimonios" class="footer-link">Testimonios</a><a href="#faq" class="footer-link">FAQ</a><a href="#contacto" class="footer-link">Contacto</a><a href="/booking" class="footer-link">Reservar</a></div>
+    <div class="footer-bottom"><p>© 2026 Tres Cuervos Tattoo Studio. Todos los derechos reservados.</p></div>
+</footer>
+
+<script>
+// ===== MENÚ HAMBURGUESA (SIN BOTÓN CERRAR) =====
+const hamburger = document.getElementById('hamburger');
+const menuOverlay = document.getElementById('menuOverlay');
+const menuLinks = document.querySelectorAll('.menu-link');
+
+const openMenu = () => {
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded','true');
+    menuOverlay.classList.add('open');
+    document.body.style.overflow='hidden';
+};
+
+const closeMenu = () => {
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded','false');
+    menuOverlay.classList.remove('open');
+    document.body.style.overflow='';
+};
+
+hamburger.addEventListener('click', () => {
+    if (menuOverlay.classList.contains('open')) closeMenu();
+    else openMenu();
+});
+menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key==='Escape' && menuOverlay.classList.contains('open')) closeMenu(); });
+menuOverlay.addEventListener('click', e => { if (e.target === menuOverlay) closeMenu(); });
+
+// ===== CARRUSEL INFINITO (autoplay + drag + loop) =====
+function initInfiniteCarousel(viewport) {
+    const track = viewport.querySelector('.carousel-track');
+    if (!track) return;
+    track.insertAdjacentHTML('beforeend', track.innerHTML);
+    let dup = 2;
+    while (track.scrollWidth / 2 < viewport.clientWidth + 300 && dup < 16) {
+        track.insertAdjacentHTML('beforeend', track.innerHTML);
+        dup *= 2;
+    }
+    const base = parseFloat(viewport.dataset.speed) || 0.5;
+    let speed = base, dragging = false, startX = 0, startScroll = 0;
+    function frame() {
+        if (!dragging) viewport.scrollLeft += speed;
+        const half = track.scrollWidth / 2;
+        if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
+        else if (viewport.scrollLeft <= 0) viewport.scrollLeft += half;
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    viewport.addEventListener('mouseenter', () => speed = 0);
+    viewport.addEventListener('mouseleave', () => speed = base);
+    viewport.addEventListener('touchstart', () => speed = 0, {passive:true});
+    viewport.addEventListener('touchend', () => speed = base);
+    viewport.addEventListener('mousedown', e => { dragging = true; startX = e.pageX; startScroll = viewport.scrollLeft; });
+    window.addEventListener('mouseup', () => dragging = false);
+    window.addEventListener('mousemove', e => { if (!dragging) return; viewport.scrollLeft = startScroll - (e.pageX - startX); });
+}
+document.querySelectorAll('[data-carousel]').forEach(initInfiniteCarousel);
+
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    const logo = document.getElementById('preloaderLogo');
+    const line = document.getElementById('preloaderLine');
+    const text = document.getElementById('preloaderText');
+    setTimeout(() => { logo.style.transition='opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1)'; logo.style.opacity='1'; logo.style.transform='scale(1)'; }, 200);
+    setTimeout(() => { line.style.transition='width 1s cubic-bezier(0.22,1,0.36,1)'; line.style.width='160px'; }, 800);
+    setTimeout(() => { text.style.transition='opacity 0.8s ease'; text.style.opacity='1'; }, 1200);
+    setTimeout(() => { preloader.classList.add('exit'); ['heroLogo','heroTitle','heroSubtitle','heroLocation','heroCta'].forEach(id => document.getElementById(id).classList.add('visible')); }, 2400);
+    setTimeout(() => { preloader.style.display='none'; }, 3600);
+});
+
+// ===== CURSOR =====
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mouseX=0, mouseY=0, ringX=0, ringY=0;
+document.addEventListener('mousemove', e => { mouseX=e.clientX; mouseY=e.clientY; dot.style.left=mouseX+'px'; dot.style.top=mouseY+'px'; });
+function animateRing(){ ringX+=(mouseX-ringX)*0.15; ringY+=(mouseY-ringY)*0.15; ring.style.left=ringX+'px'; ring.style.top=ringY+'px'; requestAnimationFrame(animateRing); }
+animateRing();
+document.querySelectorAll('a, .style-card, .artist-card, .magnetic, .faq-question, .video-tile').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+document.querySelectorAll('.style-card, .artist-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('viewing'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('viewing'));
+});
+
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+    const c = window.scrollY;
+    navbar.classList.toggle('scrolled', c > 100);
+    if (c > lastScroll && c > 500) navbar.classList.add('hidden'); else navbar.classList.remove('hidden');
+    lastScroll = c;
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); } }));
+
+// ===== SKEW TÍTULO =====
+const heroTitle = document.getElementById('heroTitle');
+let lastScrollY=0, ticking=false;
+window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { const s=window.scrollY; const v=s-lastScrollY; const sk=Math.max(-8,Math.min(8,v*0.5)); heroTitle.style.transform=`skewY(${sk}deg)`; lastScrollY=s; ticking=false; }); ticking=true; } });
+
+// ===== MAGNÉTICO =====
+const magneticBtn = document.getElementById('magneticBtn');
+magneticBtn.addEventListener('mousemove', e => { const r=magneticBtn.getBoundingClientRect(); magneticBtn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.3}px, ${(e.clientY-r.top-r.height/2)*0.3}px)`; });
+magneticBtn.addEventListener('mouseleave', () => magneticBtn.style.transform='translate(0,0)');
+
+// ===== TILT 3D =====
+document.querySelectorAll('.style-card, .artist-card').forEach(card => {
+    card.addEventListener('mousemove', e => { const r=card.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; const rx=((y-r.height/2)/(r.height/2))*-8, ry=((x-r.width/2)/(r.width/2))*8; card.style.transform=`perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`; });
+    card.addEventListener('mouseleave', () => card.style.transform='perspective(1200px) rotateX(0) rotateY(0) scale(1)');
+});
+
+// ===== PARALLAX HERO =====
+const heroContent = document.querySelector('.hero-content');
+window.addEventListener('scroll', () => { const s=window.scrollY; if (s<window.innerHeight) { heroContent.style.transform=`translateY(${s*0.3}px)`; heroContent.style.opacity=1-(s/window.innerHeight); } });
+
+// ===== PIXELATE ARTISTAS =====
+function createPixelatedVersion(img, blockSize) {
+    const canvas=document.createElement('canvas'); const ctx=canvas.getContext('2d');
+    canvas.width=img.naturalWidth; canvas.height=img.naturalHeight; ctx.drawImage(img,0,0);
+    const w=canvas.width, h=canvas.height; const small=document.createElement('canvas'); const sctx=small.getContext('2d');
+    small.width=Math.ceil(w/blockSize); small.height=Math.ceil(h/blockSize); sctx.drawImage(canvas,0,0,small.width,small.height);
+    ctx.imageSmoothingEnabled=false; ctx.clearRect(0,0,w,h); ctx.drawImage(small,0,0,small.width,small.height,0,0,w,h); return canvas;
+}
+document.querySelectorAll('.artist-card').forEach(card => {
+    const img=card.querySelector('.artist-image'); const layer=card.querySelector('.artist-pixelate');
+    const init=() => { if (img.complete && img.naturalWidth>0) layer.appendChild(createPixelatedVersion(img,22)); else img.addEventListener('load', () => layer.appendChild(createPixelatedVersion(img,22))); };
+    init();
+    card.addEventListener('mousemove', e => { const r=card.getBoundingClientRect(); layer.style.clipPath=`circle(110px at ${e.clientX-r.left}px ${e.clientY-r.top}px)`; });
+    card.addEventListener('mouseleave', () => layer.style.clipPath='circle(0px at 50% 50%)');
+});
+
+// ===== CONTADORES =====
+function animateCounter(el) {
+    const target=parseFloat(el.dataset.target); const dec=el.dataset.decimal==='true'; const dur=2000; const start=performance.now();
+    function update(now){ const p=Math.min((now-start)/dur,1); const e=1-Math.pow(1-p,3); const c=e*target; el.textContent=dec?c.toFixed(1):Math.floor(c).toLocaleString('es-CO'); if(p<1)requestAnimationFrame(update); else el.textContent=dec?target.toFixed(1):target.toLocaleString('es-CO'); }
+    requestAnimationFrame(update);
+}
+
+// ===== REVEAL =====
+function setupReveal(sel, stagger=100, th=0.15, cb=null) {
+    const els=document.querySelectorAll(sel);
+    const obs=new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ const i=Array.from(els).indexOf(en.target); setTimeout(()=>{ en.target.classList.add('revealed'); if(cb)cb(en.target); }, i*stagger); obs.unobserve(en.target); } }), {threshold:th});
+    els.forEach(el => obs.observe(el));
+}
+setupReveal('.stat-item', 100, 0.15, el => { const c=el.querySelector('.counter'); if(c&&!c.dataset.animated){c.dataset.animated='true';animateCounter(c);} });
+setupReveal('.feature-card', 120, 0.15);
+setupReveal('.faq-item', 80, 0.1);
+
+// ===== FAQ =====
+document.querySelectorAll('.faq-question').forEach(q => {
+    const toggle = () => { const item=q.parentElement; const a=item.querySelector('.faq-answer'); const act=item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('active'); i.querySelector('.faq-answer').style.maxHeight=null; i.querySelector('.faq-question').setAttribute('aria-expanded','false'); });
+        if(!act){ item.classList.add('active'); a.style.maxHeight=a.scrollHeight+'px'; q.setAttribute('aria-expanded','true'); } };
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+});
+
+// ===== HORARIOS =====
+function updateHoursStatus() {
+    const n=new Date(); const d=n.getDay(); const t=n.getHours()+n.getMinutes()/60;
+    document.querySelectorAll('.hours-list li').forEach(li => { if(parseInt(li.dataset.day)===d) li.classList.add('today'); });
+    const open = d!==0 && t>=10.5 && t<20;
+    const ind=document.getElementById('statusIndicator'); const txt=document.getElementById('statusText');
+    ind.classList.toggle('open', open); ind.classList.toggle('closed', !open); txt.textContent = open?'Abierto ahora':'Cerrado ahora';
+}
+updateHoursStatus(); setInterval(updateHoursStatus, 60000);
+
+// ===== MAPA =====
+const map = L.map('map', {zoomControl:true, scrollWheelZoom:false, dragging:true}).setView([3.461658,-76.533302],16);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'© Esri', maxZoom:16}).addTo(map);
+const goldIcon = L.divIcon({className:'custom-pin', html:'<div style="width:16px;height:16px;background:#c9a961;border-radius:50%;box-shadow:0 0 20px #c9a961,0 0 40px rgba(201,169,97,0.5);border:3px solid #0a0a0a;"></div>', iconSize:[16,16], iconAnchor:[8,8]});
+L.marker([3.461658,-76.533302],{icon:goldIcon}).addTo(map).bindPopup('<b style="color:#c9a961;font-family:Bebas Neue;">TRES CUERVOS</b><br>Cl. 17 Nte. #9n-53<br>Granada, Cali');
+
+// ===== REVEAL CONTACTO =====
+const contactBlocks=document.querySelectorAll('.contact-block'); const contactMap=document.querySelector('.contact-map');
+const cObs=new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ if(en.target.classList.contains('contact-block')){ const i=Array.from(contactBlocks).indexOf(en.target); setTimeout(()=>en.target.classList.add('revealed'), i*150);} else { en.target.classList.add('revealed'); setTimeout(()=>{ if(typeof map!=='undefined') map.invalidateSize(); },900);} cObs.unobserve(en.target);} }), {threshold:0.15});
+contactBlocks.forEach(b => cObs.observe(b)); if(contactMap) cObs.observe(contactMap);
+
+// ===== POSTER VIDEOS (robusto para producción) =====
+function captureVideoPoster(video, posterEl) {
+    if (!video || !posterEl) return;
+    const cap = () => {
+        if (video.readyState >= 2 && video.videoWidth > 0) {
+            const c = document.createElement('canvas');
+            c.width = video.videoWidth;
+            c.height = video.videoHeight;
+            c.getContext('2d').drawImage(video, 0, 0);
+            try {
+                posterEl.style.backgroundImage = `url(${c.toDataURL('image/jpeg', 0.8)})`;
+            } catch (e) {}
+        }
+    };
+    video.addEventListener('loadeddata', cap);
+    video.addEventListener('seeked', cap);
+    // Forzar decodificación del primer frame (soluciona los tiles negros)
+    setTimeout(() => { try { video.currentTime = 0.05; } catch (e) {} }, 300);
+    setTimeout(cap, 800);
+    setTimeout(cap, 2000);
+    setTimeout(cap, 4000);
+}
+document.querySelectorAll('.video-tile').forEach(t => {
+    const v = t.querySelector('video');
+    const p = t.querySelector('.video-poster');
+    if (v && p) captureVideoPoster(v, p);
+});
+
+// ===== PLAY VIDEOS (hover desktop / tap móvil) =====
+document.querySelectorAll('.video-tile').forEach(tile => {
+    const v = tile.querySelector('video');
+    if (!v) return;
+    tile.addEventListener('mouseenter', () => {
+        v.play().then(() => tile.classList.add('playing')).catch(() => {});
+    });
+    tile.addEventListener('mouseleave', () => {
+        v.pause();
+        v.currentTime = 0.05;
+        tile.classList.remove('playing');
+    });
+    tile.addEventListener('click', () => {
+        if (v.paused) { v.play(); tile.classList.add('playing'); }
+        else { v.pause(); tile.classList.remove('playing'); }
+    });
+});
+</script>
+</body>
+</html>
