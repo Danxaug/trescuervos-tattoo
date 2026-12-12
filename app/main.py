@@ -5,12 +5,16 @@ from pathlib import Path
 
 app = FastAPI()
 
-static_dir = Path(__file__).parent.parent / "static"
-app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+# Montar archivos estáticos desde la raíz del proyecto
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
-    html_path = Path(__file__).parent.parent / "templates" / "public" / "index.html"
+    # Usar ruta absoluta desde la raíz del proyecto
+    html_path = Path("/var/task/templates/public/index.html")
+    if not html_path.exists():
+        # Fallback para desarrollo local
+        html_path = Path(__file__).parent.parent / "templates" / "public" / "index.html"
     return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
 
 @app.get("/booking", response_class=HTMLResponse)
