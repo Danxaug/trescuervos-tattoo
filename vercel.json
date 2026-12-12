@@ -1,11 +1,22 @@
 ﻿{
-  "version": 2,
   "builds": [
-    { "src": "app/main.py", "use": "@vercel/python" },
-    { "src": "static/**", "use": "@vercel/static" }
+    {
+      "src": "app/main.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "static/**",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/static/" },
-    { "src": "/(.*)", "dest": "app/main.py" }
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "app/main.py"
+    }
   ]
 }
