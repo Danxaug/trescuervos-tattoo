@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tres Cuervos Tattoo Studio | Cali, Colombia</title>
-<meta name="description" content="Estudio de tatuajes profesional en Cali, Colombia. Realismo, Blackwork, Neotradicional, Dark Art y más.">
+<meta name="description" content="Estudio de tatuajes profesional en Cali, Colombia.">
 <meta property="og:title" content="Tres Cuervos Tattoo Studio">
 <meta property="og:description" content="Estudio de tatuajes profesional en Cali, Colombia">
 <meta property="og:type" content="website">
@@ -38,8 +38,8 @@ a,button{cursor:auto}
 
 /* CURSOR (solo desktop) */
 .cursor-dot,.cursor-ring{display:none}
-.cursor-dot{position:fixed;width:6px;height:6px;background:#c9a961;border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s;mix-blend-mode:difference}
-.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(245,245,240,0.5);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.4s cubic-bezier(0.22,1,0.36,1),height 0.4s cubic-bezier(0.22,1,0.36,1),border-color 0.3s,background 0.3s;mix-blend-mode:difference}
+.cursor-dot{position:fixed;width:6px;height:6px;background:#c9a961;border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(245,245,240,0.5);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.4s cubic-bezier(0.22,1,0.36,1),height 0.4s cubic-bezier(0.22,1,0.36,1),border-color 0.3s,background 0.3s}
 .cursor-dot.hover{width:0;height:0}
 .cursor-ring.hover{width:80px;height:80px;background:rgba(201,169,97,0.15);border-color:#c9a961}
 .cursor-ring.viewing{width:100px;height:100px;background:rgba(201,169,97,0.1)}
@@ -107,7 +107,7 @@ a,button{cursor:auto}
 .hero-content{position:relative;z-index:3;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
 .hero-logo{width:100px;height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 0 30px rgba(201,169,97,0.5));opacity:0;transform:translateY(-30px)}
 .hero-logo.visible{animation:fadeInDown 1.4s cubic-bezier(0.22,1,0.36,1) forwards}
-.hero-title-wrapper{overflow:hidden;margin-bottom:0.5rem;width:100%}
+.hero-title-wrapper{overflow:hidden;margin-bottom:0.5rem;width:100%;background:transparent !important}
 .hero-title{width:100%;max-width:600px;height:auto;display:block;margin:0 auto;transform-origin:center;opacity:0;transform:translateY(100%);filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(201,169,97,0.25))}
 .hero-title.visible{animation:revealUp 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s forwards}
 .hero-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.6rem);color:#c9a961;margin-bottom:0.8rem;opacity:0;transform:translateY(20px)}
@@ -368,10 +368,10 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 .footer-link:hover{color:#c9a961}
 .footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(201,169,97,0.1);color:#444;font-size:0.65rem}
 
-/* Animación para carruseles en iOS (GPU-accelerated) */
-@keyframes scroll{
-    0%{transform:translateX(0)}
-    100%{transform:translateX(-50%)}
+/* iOS CARRUSEL ANIMATION */
+@keyframes iosScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
 /* TABLET 768px+ */
@@ -532,7 +532,7 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 
 <div class="divider"></div>
 
-<!-- Artistas (CARRUSEL INFINITO) -->
+<!-- Artistas -->
 <section class="artists-section" id="artistas">
     <div class="bg-text">TRES CUERVOS</div>
     <div class="section-header">
@@ -554,7 +554,7 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 
 <div class="divider"></div>
 
-<!-- Estudio (CARRUSEL INFINITO) -->
+<!-- Estudio -->
 <section class="studio-section" id="estudio">
     <div class="bg-text">TRES CUERVOS</div>
     <div class="section-header">
@@ -590,7 +590,7 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 
 <div class="divider"></div>
 
-<!-- Videos (CARRUSEL INFINITO) -->
+<!-- Videos -->
 <section class="videos-section" id="videos">
     <div class="bg-text">TRES CUERVOS</div>
     <div class="section-header">
@@ -610,7 +610,7 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 
 <div class="divider"></div>
 
-<!-- Testimonios (CARRUSEL INFINITO) -->
+<!-- Testimonios -->
 <section class="testimonials-section" id="testimonios">
     <div class="bg-text">TRES CUERVOS</div>
     <div class="section-header">
@@ -730,16 +730,11 @@ menuLinks.forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => { if (e.key==='Escape' && menuOverlay.classList.contains('open')) closeMenu(); });
 menuOverlay.addEventListener('click', e => { if (e.target === menuOverlay) closeMenu(); });
 
-// ===== CARRUSEL INFINITO (compatible con iOS) =====
-function isIOS() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-}
-
+// ===== CARRUSEL INFINITO (iOS-safe) =====
 function initInfiniteCarousel(viewport) {
     const track = viewport.querySelector('.carousel-track');
     if (!track) return;
-
+    
     const originalHTML = track.innerHTML;
     track.insertAdjacentHTML('beforeend', originalHTML);
     let dup = 2;
@@ -747,32 +742,36 @@ function initInfiniteCarousel(viewport) {
         track.insertAdjacentHTML('beforeend', originalHTML);
         dup *= 2;
     }
-
+    
     const base = parseFloat(viewport.dataset.speed) || 0.5;
-    const ios = isIOS();
-
-    // EN iOS: usar CSS animation (GPU-accelerated, sin jitter)
-    if (ios) {
+    
+    // Detectar iOS de forma segura
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || 
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    
+    if (isIOS) {
+        // iOS: usar CSS animation (GPU-accelerated, sin jitter)
         const totalWidth = track.scrollWidth / 2;
-        const duration = totalWidth / base / 60;
-        track.style.animation = `scroll ${duration}s linear infinite`;
-        track.style.width = 'max-content';
-
-        viewport.addEventListener('touchstart', () => {
+        const duration = Math.max(30, totalWidth / base / 60);
+        track.style.animation = 'iosScroll ' + duration + 's linear infinite';
+        track.style.willChange = 'transform';
+        
+        viewport.addEventListener('touchstart', function() {
             track.style.animationPlayState = 'paused';
         }, { passive: true });
-        viewport.addEventListener('touchend', () => {
-            setTimeout(() => { track.style.animationPlayState = 'running'; }, 1500);
+        viewport.addEventListener('touchend', function() {
+            setTimeout(function() { track.style.animationPlayState = 'running'; }, 1500);
         });
         return;
     }
-
-    // EN DESKTOP/ANDROID: usar JavaScript
+    
+    // Desktop/Android: JavaScript normal
     let speed = base;
     let dragging = false;
     let startX = 0;
     let startScroll = 0;
-
+    
     function frame() {
         if (!dragging) {
             viewport.scrollLeft += speed;
@@ -783,23 +782,16 @@ function initInfiniteCarousel(viewport) {
         requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-
-    viewport.addEventListener('mouseenter', () => speed = 0);
-    viewport.addEventListener('mouseleave', () => speed = base);
-
-    viewport.addEventListener('mousedown', (e) => {
+    
+    viewport.addEventListener('mouseenter', function() { speed = 0; });
+    viewport.addEventListener('mouseleave', function() { speed = base; });
+    viewport.addEventListener('mousedown', function(e) {
         dragging = true;
         startX = e.pageX;
         startScroll = viewport.scrollLeft;
-        viewport.style.cursor = 'grabbing';
     });
-
-    window.addEventListener('mouseup', () => {
-        dragging = false;
-        viewport.style.cursor = 'grab';
-    });
-
-    window.addEventListener('mousemove', (e) => {
+    window.addEventListener('mouseup', function() { dragging = false; });
+    window.addEventListener('mousemove', function(e) {
         if (!dragging) return;
         viewport.scrollLeft = startScroll - (e.pageX - startX);
     });
@@ -862,7 +854,7 @@ magneticBtn.addEventListener('mouseleave', () => magneticBtn.style.transform='tr
 // ===== TILT 3D =====
 document.querySelectorAll('.style-card, .artist-card').forEach(card => {
     card.addEventListener('mousemove', e => { const r=card.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; const rx=((y-r.height/2)/(r.height/2))*-8, ry=((x-r.width/2)/(r.width/2))*8; card.style.transform=`perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`; });
-    card.addEventListener('mouseleave', () => card.style.transform='perspective(1200px) rotateX(0) rotateY(0) scale(1)';
+    card.addEventListener('mouseleave', () => card.style.transform='perspective(1200px) rotateX(0) rotateY(0) scale(1)');
 });
 
 // ===== PARALLAX HERO =====
@@ -959,22 +951,33 @@ document.querySelectorAll('.video-tile').forEach(t => {
     if (v && p) captureVideoPoster(v, p);
 });
 
-// ===== PLAY VIDEOS =====
+// ===== PLAY VIDEOS (UN SOLO CLICK/TOUCH) =====
 document.querySelectorAll('.video-tile').forEach(tile => {
     const v = tile.querySelector('video');
     if (!v) return;
-    tile.addEventListener('mouseenter', () => {
-        v.play().then(() => tile.classList.add('playing')).catch(() => {});
+    
+    // Click/tap: toggle play/pause
+    tile.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (v.paused) {
+            v.play().then(() => tile.classList.add('playing')).catch(() => {});
+        } else {
+            v.pause();
+            tile.classList.remove('playing');
+        }
     });
-    tile.addEventListener('mouseleave', () => {
-        v.pause();
-        v.currentTime = 0.05;
-        tile.classList.remove('playing');
-    });
-    tile.addEventListener('click', () => {
-        if (v.paused) { v.play(); tile.classList.add('playing'); }
-        else { v.pause(); tile.classList.remove('playing'); }
-    });
+    
+    // Solo en desktop: hover para play
+    if (!('ontouchstart' in window)) {
+        tile.addEventListener('mouseenter', () => {
+            v.play().then(() => tile.classList.add('playing')).catch(() => {});
+        });
+        tile.addEventListener('mouseleave', () => {
+            v.pause();
+            v.currentTime = 0.05;
+            tile.classList.remove('playing');
+        });
+    }
 });
 </script>
 </body>
