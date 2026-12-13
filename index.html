@@ -36,7 +36,7 @@ a,button{cursor:auto}
 .preloader.exit{animation:preloaderExit 1.2s cubic-bezier(0.77,0,0.175,1) forwards}
 @keyframes preloaderExit{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
 
-/* CURSOR (solo desktop) */
+/* CURSOR */
 .cursor-dot,.cursor-ring{display:none}
 .cursor-dot{position:fixed;width:6px;height:6px;background:#c9a961;border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s}
 .cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(245,245,240,0.5);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.4s cubic-bezier(0.22,1,0.36,1),height 0.4s cubic-bezier(0.22,1,0.36,1),border-color 0.3s,background 0.3s}
@@ -107,8 +107,8 @@ a,button{cursor:auto}
 .hero-content{position:relative;z-index:3;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
 .hero-logo{width:100px;height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 0 30px rgba(201,169,97,0.5));opacity:0;transform:translateY(-30px)}
 .hero-logo.visible{animation:fadeInDown 1.4s cubic-bezier(0.22,1,0.36,1) forwards}
-.hero-title-wrapper{overflow:hidden;margin-bottom:0.5rem;width:100%;background:transparent !important}
-.hero-title{width:100%;max-width:600px;height:auto;display:block;margin:0 auto;transform-origin:center;opacity:0;transform:translateY(100%);filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(201,169,97,0.25))}
+.hero-title-wrapper{margin-bottom:0.5rem;width:100%;display:flex;justify-content:center;align-items:center;overflow:visible !important}
+.hero-title{max-width:90vw;height:auto;display:block;margin:0 auto;transform-origin:center;opacity:0;transform:translateY(100%);filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(201,169,97,0.25));mix-blend-mode:screen}
 .hero-title.visible{animation:revealUp 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s forwards}
 .hero-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.6rem);color:#c9a961;margin-bottom:0.8rem;opacity:0;transform:translateY(20px)}
 .hero-subtitle.visible{animation:fadeInUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.6s forwards}
@@ -149,8 +149,11 @@ section{position:relative;background:#0a0a0a;z-index:2;overflow:hidden;scroll-ma
 
 /* ESTILOS */
 .styles-section{padding:6rem 0 5rem}
-.marquee-container{width:100%;overflow:hidden;position:relative;padding:2rem 0;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
-.marquee-track{display:flex;gap:1.5rem;width:max-content;animation:scroll 50s linear infinite}
+.marquee-container{width:100%;overflow-x:auto;overflow-y:hidden;position:relative;padding:2rem 0;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.marquee-container::-webkit-scrollbar{display:none}
+.marquee-container:active{cursor:grabbing}
+.marquee-track{display:flex;gap:1.5rem;width:max-content;animation:scroll 50s linear infinite;will-change:transform}
+.marquee-track.dragging{animation-play-state:paused !important}
 .marquee-track:hover{animation-play-state:paused}
 @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .style-card{flex:0 0 280px;height:420px;position:relative;overflow:hidden;border-radius:2px;background:#111;transform-style:preserve-3d;transition:transform 0.8s cubic-bezier(0.22,1,0.36,1),box-shadow 0.8s ease;will-change:transform;cursor:auto}
@@ -730,6 +733,64 @@ menuLinks.forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => { if (e.key==='Escape' && menuOverlay.classList.contains('open')) closeMenu(); });
 menuOverlay.addEventListener('click', e => { if (e.target === menuOverlay) closeMenu(); });
 
+// ===== MARQUEE ESTILOS - DRAGGABLE =====
+const marqueeContainer = document.querySelector('.marquee-container');
+const marqueeTrack = document.querySelector('.marquee-track');
+if (marqueeContainer && marqueeTrack) {
+    let isDragging = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    
+    marqueeContainer.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.pageX - marqueeContainer.offsetLeft;
+        scrollLeft = marqueeContainer.scrollLeft;
+        marqueeTrack.classList.add('dragging');
+        marqueeContainer.style.cursor = 'grabbing';
+    });
+    
+    marqueeContainer.addEventListener('mouseleave', () => {
+        if (isDragging) {
+            isDragging = false;
+            marqueeTrack.classList.remove('dragging');
+            marqueeContainer.style.cursor = 'grab';
+        }
+    });
+    
+    marqueeContainer.addEventListener('mouseup', () => {
+        isDragging = false;
+        marqueeTrack.classList.remove('dragging');
+        marqueeContainer.style.cursor = 'grab';
+    });
+    
+    marqueeContainer.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - marqueeContainer.offsetLeft;
+        const walk = (x - startX) * 2;
+        marqueeContainer.scrollLeft = scrollLeft - walk;
+    });
+    
+    marqueeContainer.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].pageX - marqueeContainer.offsetLeft;
+        scrollLeft = marqueeContainer.scrollLeft;
+        marqueeTrack.classList.add('dragging');
+    }, { passive: true });
+    
+    marqueeContainer.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const x = e.touches[0].pageX - marqueeContainer.offsetLeft;
+        const walk = (x - startX) * 2;
+        marqueeContainer.scrollLeft = scrollLeft - walk;
+    }, { passive: true });
+    
+    marqueeContainer.addEventListener('touchend', () => {
+        isDragging = false;
+        setTimeout(() => { marqueeTrack.classList.remove('dragging'); }, 2000);
+    });
+}
+
 // ===== CARRUSEL INFINITO (iOS-safe) =====
 function initInfiniteCarousel(viewport) {
     const track = viewport.querySelector('.carousel-track');
@@ -744,14 +805,10 @@ function initInfiniteCarousel(viewport) {
     }
     
     const base = parseFloat(viewport.dataset.speed) || 0.5;
-    
-    // Detectar iOS de forma segura
     const ua = navigator.userAgent || '';
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || 
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     
     if (isIOS) {
-        // iOS: usar CSS animation (GPU-accelerated, sin jitter)
         const totalWidth = track.scrollWidth / 2;
         const duration = Math.max(30, totalWidth / base / 60);
         track.style.animation = 'iosScroll ' + duration + 's linear infinite';
@@ -766,7 +823,6 @@ function initInfiniteCarousel(viewport) {
         return;
     }
     
-    // Desktop/Android: JavaScript normal
     let speed = base;
     let dragging = false;
     let startX = 0;
@@ -956,7 +1012,6 @@ document.querySelectorAll('.video-tile').forEach(tile => {
     const v = tile.querySelector('video');
     if (!v) return;
     
-    // Click/tap: toggle play/pause
     tile.addEventListener('click', (e) => {
         e.preventDefault();
         if (v.paused) {
@@ -967,7 +1022,6 @@ document.querySelectorAll('.video-tile').forEach(tile => {
         }
     });
     
-    // Solo en desktop: hover para play
     if (!('ontouchstart' in window)) {
         tile.addEventListener('mouseenter', () => {
             v.play().then(() => tile.classList.add('playing')).catch(() => {});
